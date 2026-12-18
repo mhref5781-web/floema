@@ -1,49 +1,30 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const navbar = document.getElementById('navbar');
-  const progressBar = document.getElementById('scrollProgress');
-  const parallaxImg = document.querySelector('.parallax-img');
+const panels = document.querySelectorAll(".panel[data-bg]");
 
-  // 1. Scroll: barra de progreso, navbar sólido y efecto parallax en el hero
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = (scrollY / docHeight) * 100;
-    progressBar.style.width = `${progress}%`;
+function applyTheme(panel) {
+  const bg = panel.dataset.bg;
+  const fg = panel.dataset.fg;
+  if (bg) document.documentElement.style.setProperty("--bg", bg);
+  if (fg) document.documentElement.style.setProperty("--fg", fg);
+}
 
-    if (scrollY > 60) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+if (panels.length) {
+  applyTheme(panels[0]);
 
-    if (parallaxImg && scrollY < window.innerHeight * 1.2) {
-      parallaxImg.style.transform = `translateY(${scrollY * 0.18}px)`;
-    }
-  });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
-  // 2. Animación suave al aparecer en pantalla (estilo editorial)
-  const observerOptions = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -40px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        obs.unobserve(entry.target);
+      if (visible[0]) {
+        applyTheme(visible[0].target);
       }
-    });
-  }, observerOptions);
+    },
+    {
+      threshold: [0.2, 0.45, 0.7],
+      rootMargin: "-15% 0px -15% 0px",
+    }
+  );
 
-  document.querySelectorAll('.reveal, .reveal-img').forEach(el => {
-    observer.observe(el);
-  });
-
-  // Mostrar de inmediato los elementos visibles al cargar (Hero)
-  setTimeout(() => {
-    document.querySelectorAll('.hero .reveal').forEach(el => {
-      el.classList.add('visible');
-    });
-  }, 120);
-});
+  panels.forEach((panel) => observer.observe(panel));
+}

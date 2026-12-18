@@ -1,170 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cafe Bardin — Filosofía & Origen</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafe Bardin — Editorial</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-theme="espresso">
+    <header class="topbar">
+      <a class="brand" href="#inicio">Cafe Bardin</a>
+      <nav class="nav">
+        <a href="#manifiesto">Manifiesto</a>
+        <a href="#barra">Barra</a>
+        <a href="#materiales">Materiales</a>
+      </nav>
+    </header>
 
-  <!-- Barra de progreso de lectura superior -->
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- Navegación -->
-  <header class="navbar" id="navbar">
-    <a href="#" class="logo">CAFE BARDIN</a>
-    <nav class="nav-links">
-      <a href="#filosofia">Filosofía</a>
-      <a href="#pilares">Pilares</a>
-      <a href="#espacio">Espacio</a>
-      <a href="#contacto">Visítanos</a>
-    </nav>
-  </header>
-
-  <!-- Hero Editorial -->
-  <section class="hero">
-    <div class="hero-media">
-      <img 
-        src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=80" 
-        alt="Cafe Bardin espresso industrial" 
-        class="parallax-img"
-      />
-      <div class="hero-overlay"></div>
-    </div>
-    <div class="hero-content">
-      <p class="eyebrow reveal">01 / ORIGEN &amp; CONCRETO</p>
-      <h1 class="hero-title reveal delay-1">
-        Café de especialidad<br />
-        <em>forjado en calma.</em>
-      </h1>
-      <p class="hero-subtitle reveal delay-2">
-        Un espacio industrial de tonos tierra, acero visto y extracción precisa.
-      </p>
-    </div>
-  </section>
-
-  <!-- Manifiesto / Filosofía -->
-  <section class="manifesto section-pad" id="filosofia">
-    <div class="container">
-      <div class="manifesto-grid">
-        <div class="manifesto-label reveal">
-          <span>NUESTRA FILOSOFÍA</span>
-        </div>
-        <div class="manifesto-text reveal delay-1">
-          <h2>
-            No solo servimos café; diseñamos una pausa entre el ruido de la ciudad.
-          </h2>
-          <p>
-            Cada grano en Cafe Bardin pasa por una trazabilidad honesta desde origen hasta la barra. Trabajamos con microlotes de temporada, tostados ligeros que respetan la fruta y una estética industrial cálida donde el beige crudo, el hormigón y el aroma a café recién molido conviven en equilibrio.
+    <main>
+      <section class="panel panel--espresso" data-bg="#1b1411" data-fg="#efe6d8" id="inicio">
+        <div class="container">
+          <p class="eyebrow">Alicante · Tostaduría &amp; Espacio</p>
+          <h1>Tueste lento. Acero bruto.</h1>
+          <p class="lead">
+            Recorrido editorial con cambio cromático y lectura anclada antes de integrar el bloque 3D.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- Pilares (Bloques alternados con animación) -->
-  <section class="pillars section-pad" id="pilares">
-    <div class="container">
-      <!-- Pilar 1 -->
-      <article class="pillar-row">
-        <div class="pillar-image reveal-img">
-          <img 
-            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" 
-            alt="Granos y origen"
-          />
+      <section class="panel panel--pin" data-bg="#d8c3a5" data-fg="#1b1411" id="manifiesto">
+        <div class="container pin-grid">
+          <div class="pin-sticky">
+            <p class="eyebrow">01 · Pinning</p>
+            <h2>El marco se queda; el relato avanza.</h2>
+            <p class="muted">
+              A medida que avanzas por los capítulos, el fondo cambia de tono sin saltos bruscos.
+            </p>
+          </div>
+          <div class="pin-steps">
+            <article class="beat">
+              <h3>Origen trazable</h3>
+              <p>Lotes de altura tostados por perfil térmico, sin disfraces ni prisas.</p>
+            </article>
+            <article class="beat">
+              <h3>Geometría de barra</h3>
+              <p>Superficies pensadas para servicio continuo, limpieza rápida y cero ruido visual.</p>
+            </article>
+            <article class="beat">
+              <h3>Luz y silencio</h3>
+              <p>Contraste cálido entre madera recuperada, latón envejecido y hormigón.</p>
+            </article>
+          </div>
         </div>
-        <div class="pillar-copy reveal">
-          <span class="pillar-num">01</span>
-          <h3>Trazabilidad Directa</h3>
-          <p>
-            Seleccionamos fincas que practican cultivo regenerativo y comercio justo. Cada bolsa indica región, altura, proceso y notas reales de cata.
+      </section>
+
+      <section class="panel panel--steel" data-bg="#2a2927" data-fg="#f3ece2" id="barra">
+        <div class="container">
+          <p class="eyebrow">02 · Arquitectura</p>
+          <h2>Estación modular de espresso.</h2>
+          <p class="lead">
+            Antesala lista para alojar el cubo rotatorio de materiales en la siguiente entrega.
           </p>
         </div>
-      </article>
+      </section>
 
-      <!-- Pilar 2 -->
-      <article class="pillar-row reverse">
-        <div class="pillar-image reveal-img">
-          <img 
-            src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=80" 
-            alt="Tostado artesanal"
-          />
+      <section class="panel panel--cream" data-bg="#e7dccb" data-fg="#1b1411" id="materiales">
+        <div class="container">
+          <p class="eyebrow">03 · Reserva de 3D</p>
+          <h2>Superficies en espera del módulo 3D.</h2>
+          <p class="lead">Grano tostado · Acero cepillado · Cerámica arena.</p>
         </div>
-        <div class="pillar-copy reveal">
-          <span class="pillar-num">02</span>
-          <h3>Tostado Preciso</h3>
-          <p>
-            Perfiles de tueste pensados para resaltar dulzor natural y acidez limpia, tanto en espresso de barra como en filtrados de goteo lento.
-          </p>
-        </div>
-      </article>
+      </section>
+    </main>
 
-      <!-- Pilar 3 -->
-      <article class="pillar-row">
-        <div class="pillar-image reveal-img">
-          <img 
-            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80" 
-            alt="Ambiente industrial minimalista"
-          />
-        </div>
-        <div class="pillar-copy reveal">
-          <span class="pillar-num">03</span>
-          <h3>Arquitectura Honesta</h3>
-          <p>
-            Materiales que envejecen bien: madera sin barnices artificiales, barras de metal cepillado y una paleta serena de cafés y beiges.
-          </p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Cinta / Banner de Impacto -->
-  <section class="banner-stat" id="espacio">
-    <div class="container banner-grid">
-      <div class="stat-item reveal">
-        <span class="stat-value">100%</span>
-        <span class="stat-label">Arábica de especialidad</span>
-      </div>
-      <div class="stat-item reveal delay-1">
-        <span class="stat-value">08:00</span>
-        <span class="stat-label">Apertura diaria</span>
-      </div>
-      <div class="stat-item reveal delay-2">
-        <span class="stat-value">Directo</span>
-        <span class="stat-label">Tostadores independientes</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer" id="contacto">
-    <div class="container footer-grid">
-      <div class="reveal">
-        <h3 class="footer-logo">CAFE BARDIN</h3>
-        <p class="footer-desc">
-          Espacio de café de especialidad, diseño industrial y calma cotidiana.
-        </p>
-      </div>
-      <div class="reveal delay-1">
-        <span class="footer-heading">HORARIO</span>
-        <p>Lun – Vie: 08:00 – 20:00</p>
-        <p>Sáb – Dom: 09:00 – 21:00</p>
-      </div>
-      <div class="reveal delay-2">
-        <span class="footer-heading">CONTACTO</span>
-        <p>hola@cafebardin.com</p>
-        <p>@cafebardin</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Cafe Bardin. Todos los derechos reservados.</span>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+    <script src="/script.js" defer></script>
+  </body>
 </html>
