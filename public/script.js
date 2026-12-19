@@ -1,3 +1,7 @@
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
 const portalSection = document.getElementById("portal");
 const portalText = document.getElementById("portal-text");
 const portalField = document.getElementById("portal-field");
@@ -163,10 +167,19 @@ function onScroll() {
   });
 }
 
+function resetToTop() {
+  if (window.location.hash) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  updateScroll();
+}
+
 if (panels.length) {
   setTheme(panels[0].dataset.theme);
   updateMaterialUI(0);
-  updateScroll();
+  resetToTop();
+  window.addEventListener("pageshow", resetToTop);
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
 }
