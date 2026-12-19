@@ -8,6 +8,24 @@ const portalField = document.getElementById("portal-field");
 const portalMobileWord = document.getElementById("portal-mobile-word");
 const portalOverlay = document.getElementById("portal-overlay");
 
+const sectionVideo = document.getElementById("extraccion");
+const scrubVideo = document.getElementById("scroll-video");
+let targetVideoTime = 0;
+let videoRafId = null;
+
+function smoothScrubVideo() {
+  if (scrubVideo && scrubVideo.readyState >= 2 && Number.isFinite(scrubVideo.duration)) {
+    const diff = targetVideoTime - scrubVideo.currentTime;
+    if (Math.abs(diff) > 0.015) {
+      scrubVideo.currentTime += diff * 0.22;
+      videoRafId = requestAnimationFrame(smoothScrubVideo);
+      return;
+    }
+    scrubVideo.currentTime = targetVideoTime;
+  }
+  videoRafId = null;
+}
+
 const panels = Array.from(document.querySelectorAll("[data-theme]"));
 const lines = Array.from(document.querySelectorAll(".draw-line:not(.bp-thin)"));
 const reveals = Array.from(document.querySelectorAll(".reveal"));
@@ -217,6 +235,19 @@ function updateScroll() {
       portalField.style.clipPath = p >= 0.88 ? "none" : "url(#rotor-clip)";
       if (portalOverlay) {
         portalOverlay.style.opacity = String(Math.max(0, 1 - p * 4.5));
+      }
+    }
+  }
+
+  if (sectionVideo && scrubVideo) {
+    const rect = sectionVideo.getBoundingClientRect();
+    const scrollable = Math.max(1, rect.height - vh);
+    const p = Math.min(1, Math.max(0, -rect.top / scrollable));
+
+    if (Number.isFinite(scrubVideo.duration) && scrubVideo.duration > 0) {
+      targetVideoTime = p * Math.max(0, scrubVideo.duration - 0.04);
+      if (!videoRafId) {
+        videoRafId = requestAnimationFrame(smoothScrubVideo);
       }
     }
   }

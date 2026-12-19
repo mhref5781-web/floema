@@ -176,6 +176,38 @@ body {
   font-weight: 500;
 }
 
+/* VIDEO SCRUB DESPUÉS DE ROTOR */
+.panel--video {
+  display: block;
+  min-height: 220svh;
+  padding: 0;
+}
+
+.video-scrub-layout {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.video-scrub-stage {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #120d0b;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.video-scrub-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .container {
   width: min(1160px, 92vw);
   margin: 0 auto;
@@ -669,6 +701,17 @@ h3 {
   .portal-overlay {
     z-index: 3;
     color: var(--portal-mobile-color, #1b1411);
+  }
+
+  .panel--video {
+    min-height: 190svh;
+  }
+
+  .video-scrub-layout {
+    grid-template-columns: 1fr;
+    align-content: center;
+    padding-top: 64px;
+    gap: 20px;
   }
 
   .hero-grid,
