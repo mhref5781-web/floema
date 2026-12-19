@@ -183,3 +183,121 @@ if (panels.length) {
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
 }
+
+// CAJÓN INTERACTIVO DE LOTES (4 TARJETAS)
+const CRATE_ITEMS = [
+  {
+    title: "Huila · El Mirador",
+    desc: "Cosecha de altura con tueste medio limpio: cacao negro, azúcar de caña y acidez cítrica suave.",
+    profile: "Agtron 62 · 11:20 min",
+    origin: "Selección Rotor · Colombia",
+    disc: "ROTOR · 01",
+  },
+  {
+    title: "Guji · Uraga",
+    desc: "Secado natural lento que conserva notas florales de jazmín, bergamota y retrogusto de té.",
+    profile: "Agtron 68 · 10:45 min",
+    origin: "Micro-lote · Etiopía",
+    disc: "ROTOR · 02",
+  },
+  {
+    title: "Blend Hermana · Bardin",
+    desc: "Diálogo directo con Cafe Bardin: cuerpo redondo, avellana tostada y equilibrio para leche o solo.",
+    profile: "Agtron 56 · 12:10 min",
+    origin: "Casa Bardin × Rotor",
+    disc: "BARDIN · 03",
+  },
+  {
+    title: "Fase Maillard · Tueste",
+    desc: "Entre 150 °C y 196 °C se construyen los compuestos aromáticos; un desarrollo corto evita amargor.",
+    profile: "DTR 18% · Flujo aire 65%",
+    origin: "Bitácora de tambor",
+    disc: "ROTOR · 04",
+  },
+];
+
+const crateStage = document.getElementById("crate-stage");
+const crate3d = document.getElementById("crate-3d");
+const crateDiscLabel = document.getElementById("crate-disc-label");
+const crateCards = Array.from(document.querySelectorAll(".crate-card"));
+const crateTabs = Array.from(document.querySelectorAll(".crate-tab"));
+const crateTitle = document.getElementById("crate-title");
+const crateDesc = document.getElementById("crate-desc");
+const crateProfile = document.getElementById("crate-profile");
+const crateOrigin = document.getElementById("crate-origin");
+
+let crateIndex = 0;
+let cratePulled = false;
+let dragStartX = null;
+
+function renderCrate() {
+  const item = CRATE_ITEMS[crateIndex];
+  if (!item || !crateCards.length) return;
+
+  if (crateTitle) crateTitle.textContent = item.title;
+  if (crateDesc) crateDesc.textContent = item.desc;
+  if (crateProfile) crateProfile.textContent = item.profile;
+  if (crateOrigin) crateOrigin.textContent = item.origin;
+  if (crateDiscLabel) crateDiscLabel.textContent = item.disc;
+
+  crateTabs.forEach((tab, i) => tab.classList.toggle("is-active", i === crateIndex));
+  if (crate3d) crate3d.classList.toggle("is-pulled", cratePulled);
+
+  crateCards.forEach((card, i) => {
+    const diff = i - crateIndex;
+    let z = -Math.abs(diff) * 28;
+    let y = Math.abs(diff) * 6;
+    let rotX = diff < 0 ? -24 : diff > 0 ? 14 : -4;
+
+    if (i === crateIndex && cratePulled) {
+      y = -46;
+      z = 36;
+      rotX = 8;
+    }
+
+    card.style.zIndex = String(20 - Math.abs(diff));
+    card.style.transform = `translate3d(0, ${y}px, ${z}px) rotateX(${rotX}deg)`;
+    card.style.filter = i === crateIndex ? "brightness(1)" : "brightness(0.72)";
+  });
+}
+
+function selectCrate(index, toggleIfSame = false) {
+  const total = CRATE_ITEMS.length;
+  const next = ((index % total) + total) % total;
+  if (next === crateIndex && toggleIfSame) {
+    cratePulled = !cratePulled;
+  } else {
+    crateIndex = next;
+    cratePulled = true;
+  }
+  renderCrate();
+}
+
+crateTabs.forEach((tab) => {
+  tab.addEventListener("click", () => selectCrate(Number(tab.dataset.crateIndex), true));
+});
+
+crateCards.forEach((card) => {
+  card.addEventListener("click", () => selectCrate(Number(card.dataset.index), true));
+});
+
+if (crateStage) {
+  crateStage.addEventListener(
+    "pointerdown",
+    (e) => {
+      dragStartX = e.clientX;
+    },
+    { passive: true }
+  );
+
+  crateStage.addEventListener("pointerup", (e) => {
+    if (dragStartX === null) return;
+    const dx = e.clientX - dragStartX;
+    dragStartX = null;
+    if (Math.abs(dx) > 36) {
+      selectCrate(crateIndex + (dx < 0 ? 1 : -1), false);
+    }
+  });
+}
+
+renderCrate();

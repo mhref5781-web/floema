@@ -15,6 +15,7 @@
         <a href="#inicio">Plano</a>
         <a href="#manifiesto">Manifiesto</a>
         <a href="#materiales">Materiales 3D</a>
+        <a href="#lotes">Lotes</a>
       </nav>
     </header>
 
@@ -147,6 +148,67 @@
               </div>
               <div class="face face--top"></div>
               <div class="face face--bottom"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--crate" data-theme="espresso" id="lotes">
+        <div class="container crate-layout">
+          <div class="crate-copy reveal">
+            <p class="eyebrow">03 · Archivo Rotor &amp; Bardin</p>
+            <h2 id="crate-title">Huila · El Mirador</h2>
+            <p class="lead" id="crate-desc">
+              Cosecha a 1.850 m con tueste medio controlado. Notas de cacao negro, panela y final limpio.
+            </p>
+            <dl class="crate-specs">
+              <div>
+                <dt>Perfil</dt>
+                <dd id="crate-profile">Agtron 62 · 11:20 min</dd>
+              </div>
+              <div>
+                <dt>Linaje</dt>
+                <dd id="crate-origin">Hermana de Cafe Bardin</dd>
+              </div>
+            </dl>
+            <div class="crate-controls" role="tablist" aria-label="Seleccionar lote de café">
+              <button type="button" class="crate-tab is-active" data-crate-index="0">01 · Huila</button>
+              <button type="button" class="crate-tab" data-crate-index="1">02 · Guji</button>
+              <button type="button" class="crate-tab" data-crate-index="2">03 · Bardin</button>
+              <button type="button" class="crate-tab" data-crate-index="3">04 · Maillard</button>
+            </div>
+          </div>
+
+          <div class="crate-stage" id="crate-stage" aria-label="Cajón interactivo de lotes de café">
+            <div class="crate-3d" id="crate-3d">
+              <div class="crate-disc" id="crate-disc" aria-hidden="true">
+                <span id="crate-disc-label">ROTOR · 01</span>
+              </div>
+
+              <div class="crate-deck" id="crate-deck">
+                <article class="crate-card" data-index="0" style="--c-bg:#2b1d17;--c-fg:#efe6d8;--c-acc:#c7a97b;">
+                  <span class="card-tag">LOTE 01 · COLOMBIA</span>
+                  <strong>HUILA<br />MIRADOR</strong>
+                  <span class="card-meta">1.850 m · Lavado</span>
+                </article>
+                <article class="crate-card" data-index="1" style="--c-bg:#d8c3a5;--c-fg:#1b1411;--c-acc:#2f4f3e;">
+                  <span class="card-tag">LOTE 02 · ETIOPÍA</span>
+                  <strong>GUJI<br />URAGA</strong>
+                  <span class="card-meta">2.100 m · Natural</span>
+                </article>
+                <article class="crate-card" data-index="2" style="--c-bg:#1e2321;--c-fg:#f3ece2;--c-acc:#9ab39e;">
+                  <span class="card-tag">CASA · BARDIN</span>
+                  <strong>BLEND<br />HERMANA</strong>
+                  <span class="card-meta">Espresso · Filtro</span>
+                </article>
+                <article class="crate-card" data-index="3" style="--c-bg:#5a4232;--c-fg:#f6f3ee;--c-acc:#e7dccb;">
+                  <span class="card-tag">CIENCIA · TUESTE</span>
+                  <strong>FASE<br />MAILLARD</strong>
+                  <span class="card-meta">150–196 °C · DTR 18%</span>
+                </article>
+              </div>
+
+              <div class="crate-box-front" aria-hidden="true">CAFE ROTOR · CAJÓN 04</div>
             </div>
           </div>
         </div>
