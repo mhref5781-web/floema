@@ -1,6 +1,7 @@
 const portalSection = document.getElementById("portal");
 const portalText = document.getElementById("portal-text");
 const portalField = document.getElementById("portal-field");
+const portalMobileWord = document.getElementById("portal-mobile-word");
 const portalOverlay = document.getElementById("portal-overlay");
 
 const panels = Array.from(document.querySelectorAll("[data-theme]"));
@@ -74,27 +75,37 @@ function updateScroll() {
   const progressGlobal = Math.min(1, Math.max(0, window.scrollY / maxScroll));
   document.documentElement.style.setProperty("--scroll-progress", String(progressGlobal));
 
-  if (portalSection && portalText && portalField) {
+  if (portalSection && portalField) {
     const rect = portalSection.getBoundingClientRect();
     const travel = Math.max(1, rect.height - vh);
     const p = Math.min(1, Math.max(0, -rect.top / travel));
     const isMobile = window.matchMedia("(max-width: 860px)").matches;
 
     if (isMobile) {
-      const mobileScale = 1 + Math.pow(p, 1.8) * 6;
-      const roll = -2 * Math.sin(p * Math.PI);
-      portalText.setAttribute("transform", `rotate(${roll}) scale(${mobileScale})`);
-      portalField.style.setProperty("--portal-mobile-reveal", String(Math.min(1, p * 1.35)));
-    } else {
+      const bgReveal = Math.min(1, Math.max(0, (p - 0.12) / 0.65));
+      const wordScale = 1 + Math.pow(p, 1.5) * 2.4;
+      const wordOpacity = p > 0.72 ? Math.max(0, 1 - (p - 0.72) / 0.28) : 1;
+      const textColor = p > 0.42 ? "#efe6d8" : "#1b1411";
+
+      portalField.style.setProperty("--portal-mobile-bg", String(bgReveal));
+      if (portalMobileWord) {
+        portalMobileWord.style.setProperty("--portal-mobile-scale", String(wordScale));
+        portalMobileWord.style.setProperty("--portal-mobile-opacity", String(wordOpacity));
+        portalMobileWord.style.setProperty("--portal-mobile-color", textColor);
+      }
+      if (portalOverlay) {
+        portalOverlay.style.setProperty("--portal-mobile-color", textColor);
+        portalOverlay.style.opacity = String(Math.max(0, 1 - p * 3.5));
+      }
+    } else if (portalText) {
       const eased = Math.pow(p, 2.2);
       const scale = 1 + eased * 24;
       const roll = -3 * Math.sin(p * Math.PI);
       portalText.setAttribute("transform", `rotate(${roll}) scale(${scale})`);
       portalField.style.clipPath = p >= 0.88 ? "none" : "url(#rotor-clip)";
-    }
-
-    if (portalOverlay) {
-      portalOverlay.style.opacity = String(Math.max(0, 1 - p * 4.5));
+      if (portalOverlay) {
+        portalOverlay.style.opacity = String(Math.max(0, 1 - p * 4.5));
+      }
     }
   }
 

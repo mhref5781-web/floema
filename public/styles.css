@@ -108,7 +108,7 @@ body {
 /* GLYPH PORTAL SECTION */
 .portal-section {
   position: relative;
-  height: 190svh;
+  height: 220vh;
   background: #f6f3ee;
 }
 
@@ -129,7 +129,7 @@ body {
     radial-gradient(circle at 80% 75%, rgba(47, 79, 62, 0.55), transparent 45%),
     linear-gradient(135deg, #1b1411 0%, #2b1d17 50%, #120d0b 100%);
   clip-path: url(#rotor-clip);
-  will-change: clip-path, opacity, transform;
+  will-change: clip-path;
 }
 
 .portal-svg {
@@ -149,9 +149,13 @@ body {
   transform-origin: 31% 52%;
 }
 
+.portal-mobile-word {
+  display: none;
+}
+
 .portal-overlay {
   position: absolute;
-  inset: auto 16px 10% 16px;
+  inset: auto 16px 12% 16px;
   text-align: center;
   color: #1b1411;
   pointer-events: none;
@@ -162,7 +166,7 @@ body {
   margin: 0 0 8px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   opacity: 0.75;
 }
 
@@ -178,8 +182,8 @@ body {
 }
 
 .panel {
-  min-height: 92svh;
-  padding: 104px 0 84px;
+  min-height: 96vh;
+  padding: 120px 0 96px;
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--line);
@@ -236,7 +240,7 @@ body {
 .panel--pin {
   display: block;
   min-height: auto;
-  padding: 104px 0;
+  padding: 120px 0;
 }
 
 .pin-grid {
@@ -248,16 +252,16 @@ body {
 
 .pin-sticky {
   position: sticky;
-  top: 96px;
+  top: 116px;
 }
 
 .pin-steps {
   display: grid;
-  gap: 24px;
+  gap: 28px;
 }
 
 .beat {
-  padding: 32px 26px;
+  padding: 40px 36px;
   border: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.03);
 }
@@ -272,7 +276,7 @@ body {
 
 .panel--3d {
   display: block;
-  min-height: 220svh;
+  min-height: 240vh;
   padding: 0;
 }
 
@@ -290,14 +294,14 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .pill {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 8px 12px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
   opacity: 0.55;
   transition: opacity 250ms ease, background-color 250ms ease, color 250ms ease;
@@ -333,20 +337,20 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 22px;
+  padding: 24px;
   backface-visibility: visible;
   color: #f4efe6;
 }
 
 .face strong {
-  font-size: clamp(1.15rem, 3.8vw, 1.55rem);
+  font-size: 1.55rem;
   line-height: 1.08;
   letter-spacing: 0.04em;
 }
 
 .face-tag,
 .face-meta {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
   opacity: 0.78;
 }
@@ -391,14 +395,14 @@ body {
 }
 
 h1 {
-  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  font-size: clamp(2.8rem, 6.4vw, 5.2rem);
   line-height: 1;
   margin: 0 0 20px;
   font-weight: 500;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 5vw, 3.3rem);
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
   line-height: 1.06;
   margin: 0 0 16px;
   font-weight: 500;
@@ -406,7 +410,7 @@ h2 {
 
 h3 {
   margin: 0 0 8px;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 500;
 }
 
@@ -414,7 +418,7 @@ h3 {
 .muted {
   max-width: 52ch;
   line-height: 1.6;
-  font-size: clamp(0.98rem, 2.6vw, 1.08rem);
+  font-size: 1.08rem;
   opacity: 0.88;
 }
 
@@ -442,15 +446,40 @@ h3 {
     font-size: 0.8rem;
   }
 
-  /* En móvil evitamos clip-path SVG problemático y escalamos el portal con limpieza */
-  .portal-field {
-    clip-path: none !important;
-    opacity: var(--portal-mobile-reveal, 0.15);
-    transform: scale(calc(0.92 + var(--portal-mobile-reveal, 0) * 0.08));
+  .portal-section {
+    height: 185svh;
   }
 
-  #portal-text {
-    font-size: 135px;
+  .portal-svg {
+    display: none;
+  }
+
+  .portal-field {
+    clip-path: none;
+    opacity: var(--portal-mobile-bg, 0);
+    transition: opacity 120ms linear;
+  }
+
+  .portal-mobile-word {
+    position: relative;
+    z-index: 2;
+    display: block;
+    font-family: "Arial Black", "Impact", sans-serif;
+    font-weight: 900;
+    font-size: clamp(3.6rem, 21vw, 6.2rem);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    color: var(--portal-mobile-color, #1b1411);
+    transform: scale(var(--portal-mobile-scale, 1));
+    opacity: var(--portal-mobile-opacity, 1);
+    will-change: transform, opacity;
+    text-align: center;
+    user-select: none;
+  }
+
+  .portal-overlay {
+    z-index: 3;
+    color: var(--portal-mobile-color, #1b1411);
   }
 
   .hero-grid,
@@ -465,7 +494,7 @@ h3 {
   }
 
   .panel--3d {
-    min-height: 190svh;
+    min-height: 195svh;
   }
 
   .cube-grid {
