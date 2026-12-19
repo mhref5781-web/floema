@@ -7,39 +7,44 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body data-theme="espresso">
+    <div class="progress-bar" aria-hidden="true"></div>
+
     <header class="topbar">
       <a class="brand" href="#inicio">Cafe Bardin</a>
       <nav class="nav">
         <a href="#manifiesto">Manifiesto</a>
-        <a href="#barra">Barra</a>
-        <a href="#materiales">Materiales</a>
+        <a href="#materiales">Materiales 3D</a>
       </nav>
     </header>
 
     <main>
       <section class="panel" data-theme="espresso" id="inicio">
         <div class="container hero-grid">
-          <div>
+          <div class="reveal">
             <p class="eyebrow">Alicante · Tostaduría &amp; Espacio</p>
-            <h1>Tueste lento. Acero bruto.</h1>
+            <h1>Tueste lento.<br />Acero bruto.</h1>
             <p class="lead">
-              Recorrido editorial con planos en línea, cambio cromático estable y lectura anclada.
+              Arquitectura de barra, materia honesta y extracción precisa. Desliza para recorrer el plano y rotar los materiales.
             </p>
           </div>
 
           <div class="blueprint-box" aria-hidden="true">
-            <svg class="coffee-svg" viewBox="0 0 320 380" fill="none">
-              <rect class="draw-line" x="28" y="24" width="264" height="332" rx="4" />
-              <line class="draw-line" x1="28" y1="72" x2="292" y2="72" />
+            <svg class="coffee-svg" viewBox="0 0 360 440" fill="none">
+              <rect class="draw-line" x="20" y="20" width="320" height="400" rx="4" />
+              <line class="draw-line" x1="20" y1="64" x2="340" y2="64" />
+              <line class="draw-line" x1="20" y1="382" x2="340" y2="382" />
+              <text x="36" y="48" class="bp-label">PLANO 01 // GRANO ARABICA</text>
+              <text x="36" y="405" class="bp-label">ESCALA 1:1 — TOSTADURÍA BARDIN</text>
+              <line class="draw-line bp-thin" x1="180" y1="84" x2="180" y2="362" />
+              <line class="draw-line bp-thin" x1="56" y1="224" x2="304" y2="224" />
               <path
                 class="draw-line"
-                d="M160 112 C218 112, 246 156, 246 214 C246 276, 206 318, 160 318 C114 318, 74 276, 74 214 C74 156, 102 112, 160 112 Z"
+                d="M180 108 C248 108, 282 158, 282 224 C282 292, 236 340, 180 340 C124 340, 78 292, 78 224 C78 158, 112 108, 180 108 Z"
               />
               <path
                 class="draw-line"
-                d="M160 116 C174 155, 134 195, 162 232 C186 264, 174 294, 160 314"
+                d="M180 112 C198 158, 148 202, 182 244 C210 280, 196 312, 180 336"
               />
-              <line class="draw-line" x1="68" y1="336" x2="252" y2="336" />
             </svg>
           </div>
         </div>
@@ -48,52 +53,82 @@
       <section class="panel panel--pin" data-theme="sand" id="manifiesto">
         <div class="container pin-grid">
           <div class="pin-sticky">
-            <p class="eyebrow">01 · Pinning</p>
+            <p class="eyebrow">01 · Manifiesto</p>
             <h2>El marco se queda; el relato avanza.</h2>
             <p class="muted">
-              El plano de extracción se traza al ritmo de tu scroll mientras cambian las notas.
+              Cada línea del plano de extracción se dibuja con tu scroll mientras lees los pilares del espacio.
             </p>
-            <svg class="coffee-svg coffee-svg--small" viewBox="0 0 280 220" fill="none" aria-hidden="true">
-              <rect class="draw-line" x="50" y="26" width="180" height="44" rx="3" />
-              <path class="draw-line" d="M84 70 L196 70 L176 116 L104 116 Z" />
-              <line class="draw-line" x1="220" y1="92" x2="266" y2="92" />
-              <path class="draw-line" d="M124 122 L124 156 M156 122 L156 156" />
-              <path class="draw-line" d="M96 156 H184 V188 C184 199, 175 206, 164 206 H116 C105 206, 96 199, 96 188 Z" />
+            <svg class="coffee-svg coffee-svg--small" viewBox="0 0 300 230" fill="none" aria-hidden="true">
+              <rect class="draw-line" x="48" y="24" width="204" height="46" rx="3" />
+              <path class="draw-line" d="M84 70 L216 70 L194 122 L106 122 Z" />
+              <line class="draw-line" x1="216" y1="96" x2="280" y2="96" />
+              <path class="draw-line" d="M128 126 L128 162 M172 126 L172 162" />
+              <path class="draw-line" d="M98 162 H202 V194 C202 206, 192 214, 180 214 H120 C108 214, 98 206, 98 194 Z" />
             </svg>
           </div>
 
           <div class="pin-steps">
-            <article class="beat">
+            <article class="beat reveal">
+              <span class="beat-num">01</span>
               <h3>Origen trazable</h3>
               <p>Lotes de altura tostados por perfil térmico, sin disfraces ni prisas.</p>
             </article>
-            <article class="beat">
+            <article class="beat reveal">
+              <span class="beat-num">02</span>
               <h3>Geometría de barra</h3>
               <p>Superficies pensadas para servicio continuo, limpieza rápida y cero ruido visual.</p>
             </article>
-            <article class="beat">
+            <article class="beat reveal">
+              <span class="beat-num">03</span>
               <h3>Luz y silencio</h3>
-              <p>Contraste cálido entre madera recuperada, latón envejecido y hormigón.</p>
+              <p>Contraste cálido entre madera recuperada, latón envejecido y hormigón visto.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="panel" data-theme="steel" id="barra">
-        <div class="container">
-          <p class="eyebrow">02 · Arquitectura</p>
-          <h2>Estación modular de espresso.</h2>
-          <p class="lead">
-            Antesala lista para alojar el objeto 3D rotatorio de materiales en la siguiente entrega.
-          </p>
-        </div>
-      </section>
+      <section class="panel panel--3d" data-theme="steel" id="materiales">
+        <div class="container cube-grid">
+          <div class="cube-sticky">
+            <p class="eyebrow">02 · Módulo 3D interactivo</p>
+            <h2 id="mat-title">Grano tostado</h2>
+            <p class="lead" id="mat-desc">
+              Tueste medio-alto con cuerpo sedoso, notas de cacao negro y avellana tostada.
+            </p>
+            <div class="mat-pills" id="mat-pills">
+              <span class="pill is-active" data-face="0">Grano</span>
+              <span class="pill" data-face="1">Acero</span>
+              <span class="pill" data-face="2">Cerámica</span>
+              <span class="pill" data-face="3">Latón</span>
+            </div>
+          </div>
 
-      <section class="panel" data-theme="cream" id="materiales">
-        <div class="container">
-          <p class="eyebrow">03 · Reserva de 3D</p>
-          <h2>Superficies en espera del módulo 3D.</h2>
-          <p class="lead">Grano tostado · Acero cepillado · Cerámica arena.</p>
+          <div class="stage-3d" aria-hidden="true">
+            <div class="cube" id="scroll-cube">
+              <div class="face face--front">
+                <span class="face-tag">01 / MATERIA</span>
+                <strong>GRANO<br />TOSTADO</strong>
+                <span class="face-meta">198°C · 11:40 min</span>
+              </div>
+              <div class="face face--right">
+                <span class="face-tag">02 / BARRA</span>
+                <strong>ACERO<br />CEPILLADO</strong>
+                <span class="face-meta">AISI 304 · Mate</span>
+              </div>
+              <div class="face face--back">
+                <span class="face-tag">03 / SERVICIO</span>
+                <strong>CERÁMICA<br />ARENA</strong>
+                <span class="face-meta">Gres alta temp.</span>
+              </div>
+              <div class="face face--left">
+                <span class="face-tag">04 / DETALLE</span>
+                <strong>LATÓN<br />ENVEJECIDO</strong>
+                <span class="face-meta">Pátina natural</span>
+              </div>
+              <div class="face face--top"></div>
+              <div class="face face--bottom"></div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
