@@ -3,25 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cafe Bardin — Editorial</title>
+    <title>Cafe Rotor — Editorial</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body data-theme="espresso">
+  <body data-theme="paper">
     <div class="progress-bar" aria-hidden="true"></div>
 
     <header class="topbar">
-      <a class="brand" href="#inicio">Cafe Bardin</a>
+      <a class="brand" href="#portal">Cafe Rotor</a>
       <nav class="nav">
+        <a href="#inicio">Plano</a>
         <a href="#manifiesto">Manifiesto</a>
         <a href="#materiales">Materiales 3D</a>
       </nav>
     </header>
 
     <main>
+      <!-- EFECTO GLYPH PORTAL ADAPTADO A HTML/JS PURO -->
+      <section class="portal-section" id="portal" data-theme="paper">
+        <div class="portal-pin">
+          <div class="portal-field" id="portal-field"></div>
+          <svg class="portal-svg" id="portal-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <clipPath id="rotor-clip">
+                <text id="portal-text" x="600" y="395" text-anchor="middle" dominant-baseline="middle">ROTOR</text>
+              </clipPath>
+            </defs>
+          </svg>
+          <div class="portal-overlay" id="portal-overlay">
+            <p class="portal-eyebrow">Alicante · Tostaduría &amp; Espacio</p>
+            <p class="portal-hint">Haz scroll para entrar ↓</p>
+          </div>
+        </div>
+      </section>
+
       <section class="panel" data-theme="espresso" id="inicio">
         <div class="container hero-grid">
           <div class="reveal">
-            <p class="eyebrow">Alicante · Tostaduría &amp; Espacio</p>
+            <p class="eyebrow">Cafe Rotor · Tostaduría</p>
             <h1>Tueste lento.<br />Acero bruto.</h1>
             <p class="lead">
               Arquitectura de barra, materia honesta y extracción precisa. Desliza para recorrer el plano y rotar los materiales.
@@ -34,7 +53,7 @@
               <line class="draw-line" x1="20" y1="64" x2="340" y2="64" />
               <line class="draw-line" x1="20" y1="382" x2="340" y2="382" />
               <text x="36" y="48" class="bp-label">PLANO 01 // GRANO ARABICA</text>
-              <text x="36" y="405" class="bp-label">ESCALA 1:1 — TOSTADURÍA BARDIN</text>
+              <text x="36" y="405" class="bp-label">ESCALA 1:1 — CAFE ROTOR</text>
               <line class="draw-line bp-thin" x1="180" y1="84" x2="180" y2="362" />
               <line class="draw-line bp-thin" x1="56" y1="224" x2="304" y2="224" />
               <path

@@ -1,4 +1,9 @@
-const panels = Array.from(document.querySelectorAll(".panel[data-theme]"));
+const portalSection = document.getElementById("portal");
+const portalText = document.getElementById("portal-text");
+const portalField = document.getElementById("portal-field");
+const portalOverlay = document.getElementById("portal-overlay");
+
+const panels = Array.from(document.querySelectorAll("[data-theme]"));
 const lines = Array.from(document.querySelectorAll(".draw-line:not(.bp-thin)"));
 const reveals = Array.from(document.querySelectorAll(".reveal"));
 const section3d = document.getElementById("materiales");
@@ -69,26 +74,40 @@ function updateScroll() {
   const progressGlobal = Math.min(1, Math.max(0, window.scrollY / maxScroll));
   document.documentElement.style.setProperty("--scroll-progress", String(progressGlobal));
 
+  // Animación Glyph Portal ("ROTOR")
+  if (portalSection && portalText && portalField) {
+    const rect = portalSection.getBoundingClientRect();
+    const travel = Math.max(1, rect.height - vh);
+    const p = Math.min(1, Math.max(0, -rect.top / travel));
+    const eased = Math.pow(p, 2.2);
+    const scale = 1 + eased * 24;
+    const roll = -3 * Math.sin(p * Math.PI);
+
+    portalText.setAttribute("transform", `rotate(${roll}) scale(${scale})`);
+    portalField.style.clipPath = p >= 0.88 ? "none" : "url(#rotor-clip)";
+    if (portalOverlay) {
+      portalOverlay.style.opacity = String(Math.max(0, 1 - p * 4.5));
+    }
+  }
+
   const now = performance.now();
   let bestPanel = null;
   let bestScore = Infinity;
 
   for (const panel of panels) {
     const rect = panel.getBoundingClientRect();
-    const visible = rect.bottom > vh * 0.25 && rect.top < vh * 0.75;
-    if (!visible) continue;
-    const dist = Math.abs(rect.top + rect.height * 0.35 - vh * 0.35);
     if (rect.top <= vh * 0.35 && rect.bottom >= vh * 0.35) {
       bestPanel = panel;
       break;
     }
+    const dist = Math.abs(rect.top + rect.height * 0.35 - vh * 0.35);
     if (dist < bestScore) {
       bestScore = dist;
       bestPanel = panel;
     }
   }
 
-  if (bestPanel && now - lastThemeChange > 260) {
+  if (bestPanel && now - lastThemeChange > 220) {
     setTheme(bestPanel.dataset.theme);
   }
 
