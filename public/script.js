@@ -74,17 +74,25 @@ function updateScroll() {
   const progressGlobal = Math.min(1, Math.max(0, window.scrollY / maxScroll));
   document.documentElement.style.setProperty("--scroll-progress", String(progressGlobal));
 
-  // Animación Glyph Portal ("ROTOR")
   if (portalSection && portalText && portalField) {
     const rect = portalSection.getBoundingClientRect();
     const travel = Math.max(1, rect.height - vh);
     const p = Math.min(1, Math.max(0, -rect.top / travel));
-    const eased = Math.pow(p, 2.2);
-    const scale = 1 + eased * 24;
-    const roll = -3 * Math.sin(p * Math.PI);
+    const isMobile = window.matchMedia("(max-width: 860px)").matches;
 
-    portalText.setAttribute("transform", `rotate(${roll}) scale(${scale})`);
-    portalField.style.clipPath = p >= 0.88 ? "none" : "url(#rotor-clip)";
+    if (isMobile) {
+      const mobileScale = 1 + Math.pow(p, 1.8) * 6;
+      const roll = -2 * Math.sin(p * Math.PI);
+      portalText.setAttribute("transform", `rotate(${roll}) scale(${mobileScale})`);
+      portalField.style.setProperty("--portal-mobile-reveal", String(Math.min(1, p * 1.35)));
+    } else {
+      const eased = Math.pow(p, 2.2);
+      const scale = 1 + eased * 24;
+      const roll = -3 * Math.sin(p * Math.PI);
+      portalText.setAttribute("transform", `rotate(${roll}) scale(${scale})`);
+      portalField.style.clipPath = p >= 0.88 ? "none" : "url(#rotor-clip)";
+    }
+
     if (portalOverlay) {
       portalOverlay.style.opacity = String(Math.max(0, 1 - p * 4.5));
     }
