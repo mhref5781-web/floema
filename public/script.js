@@ -229,6 +229,15 @@ const crateOrigin = document.getElementById("crate-origin");
 let crateIndex = 0;
 let cratePulled = false;
 let dragStartX = null;
+let pointerTiltX = 0;
+let pointerTiltY = 0;
+
+function applyCrateTilt() {
+  if (!crate3d) return;
+  const baseX = cratePulled ? -10 : -14;
+  const baseY = cratePulled ? -6 : -18;
+  crate3d.style.transform = `rotateX(${baseX + pointerTiltX * 0.15}deg) rotateY(${baseY + pointerTiltY * 0.25}deg)`;
+}
 
 function renderCrate() {
   const item = CRATE_ITEMS[crateIndex];
@@ -241,23 +250,28 @@ function renderCrate() {
   if (crateDiscLabel) crateDiscLabel.textContent = item.disc;
 
   crateTabs.forEach((tab, i) => tab.classList.toggle("is-active", i === crateIndex));
-  if (crate3d) crate3d.classList.toggle("is-pulled", cratePulled);
+  if (crate3d) {
+    crate3d.classList.toggle("is-pulled", cratePulled);
+    applyCrateTilt();
+  }
 
   crateCards.forEach((card, i) => {
     const diff = i - crateIndex;
-    let z = -Math.abs(diff) * 28;
-    let y = Math.abs(diff) * 6;
-    let rotX = diff < 0 ? -24 : diff > 0 ? 14 : -4;
+    let z = -Math.abs(diff) * 34;
+    let y = Math.abs(diff) * 10;
+    let rotX = diff < 0 ? -30 : diff > 0 ? 18 : -4;
+    let x = diff * 10;
 
     if (i === crateIndex && cratePulled) {
-      y = -46;
-      z = 36;
-      rotX = 8;
+      y = -62;
+      z = 48;
+      x = -18;
+      rotX = 10;
     }
 
     card.style.zIndex = String(20 - Math.abs(diff));
-    card.style.transform = `translate3d(0, ${y}px, ${z}px) rotateX(${rotX}deg)`;
-    card.style.filter = i === crateIndex ? "brightness(1)" : "brightness(0.72)";
+    card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rotX}deg)`;
+    card.style.filter = i === crateIndex ? "brightness(1)" : "brightness(0.7)";
   });
 }
 
@@ -282,6 +296,26 @@ crateCards.forEach((card) => {
 });
 
 if (crateStage) {
+  crateStage.addEventListener(
+    "pointermove",
+    (e) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = crateStage.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+      pointerTiltY = nx * 36;
+      pointerTiltX = -ny * 24;
+      applyCrateTilt();
+    },
+    { passive: true }
+  );
+
+  crateStage.addEventListener("pointerleave", () => {
+    pointerTiltX = 0;
+    pointerTiltY = 0;
+    applyCrateTilt();
+  });
+
   crateStage.addEventListener(
     "pointerdown",
     (e) => {
