@@ -17,25 +17,51 @@
     </header>
 
     <main>
-      <section class="panel panel--espresso" data-bg="#1b1411" data-fg="#efe6d8" id="inicio">
-        <div class="container">
-          <p class="eyebrow">Alicante · Tostaduría &amp; Espacio</p>
-          <h1>Tueste lento. Acero bruto.</h1>
-          <p class="lead">
-            Recorrido editorial con cambio cromático y lectura anclada antes de integrar el bloque 3D.
-          </p>
+      <section class="panel" data-theme="espresso" id="inicio">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Alicante · Tostaduría &amp; Espacio</p>
+            <h1>Tueste lento. Acero bruto.</h1>
+            <p class="lead">
+              Recorrido editorial con planos en línea, cambio cromático estable y lectura anclada.
+            </p>
+          </div>
+
+          <div class="blueprint-box" aria-hidden="true">
+            <svg class="coffee-svg" viewBox="0 0 320 380" fill="none">
+              <rect class="draw-line" x="28" y="24" width="264" height="332" rx="4" />
+              <line class="draw-line" x1="28" y1="72" x2="292" y2="72" />
+              <path
+                class="draw-line"
+                d="M160 112 C218 112, 246 156, 246 214 C246 276, 206 318, 160 318 C114 318, 74 276, 74 214 C74 156, 102 112, 160 112 Z"
+              />
+              <path
+                class="draw-line"
+                d="M160 116 C174 155, 134 195, 162 232 C186 264, 174 294, 160 314"
+              />
+              <line class="draw-line" x1="68" y1="336" x2="252" y2="336" />
+            </svg>
+          </div>
         </div>
       </section>
 
-      <section class="panel panel--pin" data-bg="#d8c3a5" data-fg="#1b1411" id="manifiesto">
+      <section class="panel panel--pin" data-theme="sand" id="manifiesto">
         <div class="container pin-grid">
           <div class="pin-sticky">
             <p class="eyebrow">01 · Pinning</p>
             <h2>El marco se queda; el relato avanza.</h2>
             <p class="muted">
-              A medida que avanzas por los capítulos, el fondo cambia de tono sin saltos bruscos.
+              El plano de extracción se traza al ritmo de tu scroll mientras cambian las notas.
             </p>
+            <svg class="coffee-svg coffee-svg--small" viewBox="0 0 280 220" fill="none" aria-hidden="true">
+              <rect class="draw-line" x="50" y="26" width="180" height="44" rx="3" />
+              <path class="draw-line" d="M84 70 L196 70 L176 116 L104 116 Z" />
+              <line class="draw-line" x1="220" y1="92" x2="266" y2="92" />
+              <path class="draw-line" d="M124 122 L124 156 M156 122 L156 156" />
+              <path class="draw-line" d="M96 156 H184 V188 C184 199, 175 206, 164 206 H116 C105 206, 96 199, 96 188 Z" />
+            </svg>
           </div>
+
           <div class="pin-steps">
             <article class="beat">
               <h3>Origen trazable</h3>
@@ -53,17 +79,17 @@
         </div>
       </section>
 
-      <section class="panel panel--steel" data-bg="#2a2927" data-fg="#f3ece2" id="barra">
+      <section class="panel" data-theme="steel" id="barra">
         <div class="container">
           <p class="eyebrow">02 · Arquitectura</p>
           <h2>Estación modular de espresso.</h2>
           <p class="lead">
-            Antesala lista para alojar el cubo rotatorio de materiales en la siguiente entrega.
+            Antesala lista para alojar el objeto 3D rotatorio de materiales en la siguiente entrega.
           </p>
         </div>
       </section>
 
-      <section class="panel panel--cream" data-bg="#e7dccb" data-fg="#1b1411" id="materiales">
+      <section class="panel" data-theme="cream" id="materiales">
         <div class="container">
           <p class="eyebrow">03 · Reserva de 3D</p>
           <h2>Superficies en espera del módulo 3D.</h2>
